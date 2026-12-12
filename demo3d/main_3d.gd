@@ -551,6 +551,14 @@ func _unhandled_input(event: InputEvent) -> void:
 			get_viewport().set_input_as_handled()
 			return
 
+	# 网页版：浏览器要求先有一次点击手势才允许锁定鼠标
+	if OS.has_feature("web") and event is InputEventMouseButton and event.pressed \
+			and event.button_index == MOUSE_BUTTON_LEFT \
+			and not DialogueManager.is_busy() and not _look_enabled():
+		_set_mouse_captured(true)
+		get_viewport().set_input_as_handled()
+		return
+
 	# Esc 释放 / 重新捕获鼠标，方便点选项或切出窗口
 	if event.is_action_pressed("ui_cancel") and not DialogueManager.is_busy():
 		_set_mouse_captured(not _look_enabled())
