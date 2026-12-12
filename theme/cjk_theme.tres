@@ -1,8 +1,7 @@
-[gd_resource type="Theme" format=3 uid="uid://dy5jpc278wjr4"]
+[gd_resource type="Theme" load_steps=2 format=3 uid="uid://dy5jpc278wjr4"]
 
-[sub_resource type="SystemFont" id="SystemFont_cjk"]
-font_names = PackedStringArray("Microsoft YaHei UI", "Microsoft YaHei", "Noto Sans CJK SC", "Source Han Sans SC", "PingFang SC", "WenQuanYi Micro Hei", "sans-serif")
+[ext_resource type="FontFile" path="res://NotoSansSC-Regular.otf" id="1_cjkfont"]
 
 [resource]
-default_font = SubResource("SystemFont_cjk")
+default_font = ExtResource("1_cjkfont")
 default_font_size = 22
