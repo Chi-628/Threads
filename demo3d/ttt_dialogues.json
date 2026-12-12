@@ -1,0 +1,15 @@
+{
+  "start": [],
+  "blocked": [
+	{
+	  "speaker": "数",
+	  "text": "看来你学的不错。"
+	}
+  ],
+  "ai_blocked": [
+	{
+	  "speaker": "数",
+	  "text": "这一步，我也堵上了。"
+	}
+  ]
+}

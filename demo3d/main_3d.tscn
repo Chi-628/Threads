@@ -1,0 +1,155 @@
+[gd_scene format=3 uid="uid://bfxniqcnlgesk"]
+
+[ext_resource type="Script" uid="uid://bn7utolkrhwmi" path="res://demo3d/main_3d.gd" id="1_main"]
+[ext_resource type="Script" uid="uid://b01yjb1ikbpho" path="res://demo3d/world_3d.gd" id="3_nncaf"]
+[ext_resource type="PackedScene" uid="uid://2n2xmisno1lw" path="res://demo3d/player_3d.tscn" id="3_player"]
+[ext_resource type="PackedScene" path="res://demo3d/npc_3d.tscn" id="4_npc"]
+[ext_resource type="Script" uid="uid://wwo60hejhsw8" path="res://demo3d/river_water.gd" id="5_river"]
+[ext_resource type="PackedScene" path="res://demo3d/npc_di_3d.tscn" id="6_npc_di"]
+[ext_resource type="PackedScene" path="res://demo3d/npc_yu_3d.tscn" id="7_npc_yu"]
+[ext_resource type="PackedScene" path="res://demo3d/stone_quest.tscn" id="8_quest"]
+[ext_resource type="PackedScene" path="res://demo3d/npc_sheng_3d.tscn" id="9_sheng"]
+[ext_resource type="PackedScene" path="res://demo3d/npc_shu_3d.tscn" id="10_shu"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prompt"]
+content_margin_left = 0.0
+content_margin_top = 0.0
+content_margin_right = 0.0
+content_margin_bottom = 0.0
+bg_color = Color(0.03, 0.04, 0.05, 0.84)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.92, 0.86, 0.7, 0.35)
+corner_radius_top_left = 9
+corner_radius_top_right = 9
+corner_radius_bottom_right = 9
+corner_radius_bottom_left = 9
+shadow_color = Color(0, 0, 0, 0.35)
+shadow_size = 12
+shadow_offset = Vector2(0, 4)
+
+[node name="Main3D" type="Node3D" unique_id=486668892]
+script = ExtResource("1_main")
+
+[node name="River" type="Node3D" parent="." unique_id=1878757478]
+script = ExtResource("5_river")
+
+[node name="World" type="Node3D" parent="." unique_id=1642148651]
+script = ExtResource("3_nncaf")
+
+[node name="Player" parent="." unique_id=428283476 instance=ExtResource("3_player")]
+transform = Transform3D(0.7308016, 0.008441594, -0.6825378, -0.026834713, 0.9995057, -0.01637042, 0.68206227, 0.03027924, 0.73066705, 89.10268, 3.930335, -141.52634)
+
+[node name="NPC" parent="." unique_id=29442917 instance=ExtResource("4_npc")]
+transform = Transform3D(-0.6349475, -0.16561273, -0.75459546, -0.0979947, 0.9861281, -0.13397098, 0.7663151, -0.011118174, -0.6423687, 92.720955, 6.1646643, -132.40956)
+
+[node name="NPC_Di" parent="." unique_id=1088985161 instance=ExtResource("6_npc_di")]
+transform = Transform3D(-0.8279173, 0, -0.56085026, 0, 1, 0, 0.56085026, 0, -0.8279173, 54.64517, -2.5770326, -128.44197)
+
+[node name="NPC_Yu" parent="." unique_id=616056647 instance=ExtResource("7_npc_yu")]
+transform = Transform3D(-0.9156884, 0, -0.40188903, 0, 1, 0, 0.40188903, 0, -0.9156884, 62.46852, 3.4665523, 98.51337)
+
+[node name="NPC_Sheng" parent="." unique_id=887104533 instance=ExtResource("9_sheng")]
+transform = Transform3D(0.284615, 0, 0.9586419, 0, 1, 0, -0.9586419, 0, 0.284615, -19.009653, -0.10419083, -129.61633)
+
+[node name="NPC_Shu" parent="." unique_id=1508233628 instance=ExtResource("10_shu")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -27.960493, 3.1278687, -14.980965)
+
+[node name="StoneQuest" parent="." unique_id=2133443461 instance=ExtResource("8_quest")]
+
+[node name="CameraRig" type="Node3D" parent="." unique_id=275555727]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.55, 3.5)
+
+[node name="Camera3D" type="Camera3D" parent="CameraRig" unique_id=61440414]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 62.200897, 54.276978, -3.1635895)
+current = true
+fov = 59.062492
+far = 1600.0
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1802479102]
+layer = 50
+
+[node name="Subtitle" type="Label" parent="HUD" unique_id=477448692]
+visible = false
+offset_left = 52.0
+offset_top = 48.0
+offset_right = 894.0
+offset_bottom = 76.0
+theme_override_colors/font_color = Color(0.83, 0.82, 0.76, 0.85)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.07, 0.8)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 16
+text = "春日 · 沿着草坡走向高塔，与化会合"
+
+[node name="Line" type="ColorRect" parent="HUD" unique_id=15459033]
+offset_left = 68.0
+offset_top = 101.0
+offset_right = 228.0
+offset_bottom = 107.0
+color = Color(0.96, 0.83, 0.52, 0.55)
+
+[node name="Objective" type="Label" parent="HUD" unique_id=898195610]
+offset_left = 56.0
+offset_top = 34.0
+offset_right = 900.0
+offset_bottom = 84.0
+theme_override_colors/font_color = Color(0.95, 0.82, 0.5, 1)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.07, 0.85)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 30
+text = "目标：找到化"
+
+[node name="Hint" type="Label" parent="HUD" unique_id=1497172869]
+visible = false
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -470.0
+offset_top = 42.0
+offset_right = -56.0
+offset_bottom = 74.0
+grow_horizontal = 0
+theme_override_colors/font_color = Color(0.95, 0.93, 0.86, 0.9)
+theme_override_colors/font_shadow_color = Color(0, 0, 0, 0.5)
+theme_override_colors/font_outline_color = Color(0.05, 0.06, 0.07, 0.8)
+theme_override_constants/shadow_offset_x = 1
+theme_override_constants/shadow_offset_y = 1
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 18
+text = "WASD 移动 · 空格跳跃 · 鼠标转视角"
+horizontal_alignment = 2
+
+[node name="Prompt" type="PanelContainer" parent="HUD" unique_id=849789036]
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -110.0
+offset_top = -142.0
+offset_right = 110.0
+offset_bottom = -104.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_styles/panel = SubResource("StyleBoxFlat_prompt")
+
+[node name="Margin" type="MarginContainer" parent="HUD/Prompt" unique_id=650840141]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 5
+
+[node name="Label" type="RichTextLabel" parent="HUD/Prompt/Margin" unique_id=1786538329]
+layout_mode = 2
+theme_override_colors/default_color = Color(0.95, 0.93, 0.86, 1)
+theme_override_font_sizes/normal_font_size = 17
+bbcode_enabled = true
+text = "[center]按 [color=#f4d47c][b]E[/b][/color] 与化交谈[/center]"
+fit_content = true
+scroll_active = false

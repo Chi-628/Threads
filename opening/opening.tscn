@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://cmn7tecaix4a4"]
+
+[ext_resource type="Script" uid="uid://cdq0743h6hult" path="res://opening/opening.gd" id="1_opening"]
+[ext_resource type="PackedScene" uid="uid://bfxniqcnlgesk" path="res://demo3d/main_3d.tscn" id="2_sjiww"]
+
+[node name="Opening" type="Control" unique_id=1130091038]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_opening")
+
+[node name="Main3D" parent="." unique_id=486668892 instance=ExtResource("2_sjiww")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04371059, 1.1920929e-07, 2.1355424)
